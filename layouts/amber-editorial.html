@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101827">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <style>
+    :root {
+      --ink: #101827;
+      --paper: #f7f4ee;
+      --muted: #d7e0dc;
+      --amber: #f3bc58;
+      --amber-hot: #ffe1a3;
+      --teal: #7fb6aa;
+      --card: #172131;
+      --card-teal: #14202c;
+      --line: rgba(127, 182, 170, 0.34);
+      --sans: "Noto Sans Bengali", "Nirmala UI", "Vrinda", "Shonar Bangla", "Bangla Sangam MN", "Kohinoor Bangla", "Lohit Bengali", "Mukti", "Kalpurush", "SolaimanLipi", system-ui, sans-serif;
+      --serif: "Noto Serif Bengali", "Noto Sans Bengali", "Nirmala UI", "Vrinda", "Shonar Bangla", "Bangla Sangam MN", "Kohinoor Bangla", "Lohit Bengali", "Mukti", "Kalpurush", Georgia, serif;
+      --measure: 40rem;
+      --page: 70rem;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--ink);
+      text-size-adjust: 100%;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      max-width: 100%;
+      background:
+        radial-gradient(ellipse 72% 42% at 100% -8%, rgba(243, 188, 88, 0.16), transparent 52%),
+        radial-gradient(ellipse 54% 36% at -12% 18%, rgba(127, 182, 170, 0.14), transparent 48%),
+        var(--ink);
+      color: var(--paper);
+      font-family: var(--sans);
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    html[lang|="bn"] body {
+      line-height: 1.85;
+    }
+
+    body::before {
+      content: "";
+      display: block;
+      height: 0.28rem;
+      background: linear-gradient(90deg, var(--amber) 0%, var(--amber) 28%, var(--teal) 72%, transparent 100%);
+    }
+
+    img,
+    svg,
+    video {
+      max-width: 100%;
+      height: auto;
+    }
+
+    h1, h2, h3, p, a, li, summary, figcaption {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 700;
+      line-height: 1.32;
+      text-wrap: pretty;
+    }
+
+    html[lang|="bn"] h1,
+    html[lang|="bn"] h2,
+    html[lang|="bn"] h3 {
+      line-height: 1.5;
+    }
+
+    p {
+      margin: 0.85rem 0;
+    }
+
+    a {
+      color: var(--amber);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.16em;
+    }
+
+    a:visited {
+      color: #e4d3aa;
+    }
+
+    a:hover,
+    a:visited:hover {
+      color: var(--amber-hot);
+    }
+
+    ::selection {
+      background: var(--amber);
+      color: var(--ink);
+    }
+
+    .site-header,
+    main {
+      width: min(var(--page), calc(100% - 1.5rem));
+      margin-inline: auto;
+      min-width: 0;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding-block: 0.9rem 0.95rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .site-header::before {
+      content: "";
+      flex: none;
+      width: 0.72rem;
+      height: 0.72rem;
+      margin-top: 0.72rem;
+      background: var(--amber);
+      clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    }
+
+    .site-header nav {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.5rem;
+    }
+
+    .site-header nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.5rem;
+      min-width: 0;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .site-header nav li {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .site-header nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      min-height: 2.5rem;
+      padding: 0.35rem 0.8rem;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: var(--paper);
+      font-weight: 400;
+      line-height: 1.35;
+      text-align: center;
+      text-decoration: none;
+      white-space: normal;
+    }
+
+    .site-header nav a:hover {
+      border-color: rgba(243, 188, 88, 0.75);
+      color: var(--amber);
+    }
+
+    .site-header nav a[hreflang],
+    .site-header nav a[rel~="alternate"],
+    .site-header nav [class*="lang"] a {
+      border-color: rgba(127, 182, 170, 0.75);
+      color: var(--teal);
+    }
+
+    .site-header nav a[hreflang]:hover,
+    .site-header nav a[rel~="alternate"]:hover,
+    .site-header nav [class*="lang"] a:hover {
+      border-color: var(--teal);
+      color: var(--paper);
+      background: rgba(127, 182, 170, 0.14);
+    }
+
+    .site-header nav a[aria-current="page"],
+    .site-header nav a[aria-current="true"],
+    .site-header nav a[aria-current="location"],
+    .site-header nav li[aria-current="page"] > a,
+    .site-header nav a.active,
+    .site-header nav a[class~="current"],
+    .site-header nav a[class~="is-active"],
+    .site-header nav .active > a {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .site-header nav a[aria-current="page"]:hover,
+    .site-header nav a[aria-current="true"]:hover,
+    .site-header nav a.active:hover,
+    .site-header nav a[class~="current"]:hover,
+    .site-header nav a[class~="is-active"]:hover,
+    .site-header nav li[aria-current="page"] > a:hover,
+    .site-header nav .active > a:hover {
+      background: var(--amber-hot);
+      border-color: var(--amber-hot);
+      color: var(--ink);
+    }
+
+    .site-header nav a[hreflang][aria-current],
+    .site-header nav a[rel~="alternate"][aria-current],
+    .site-header nav [class*="lang"] a[aria-current],
+    .site-header nav a[hreflang].active,
+    .site-header nav a[hreflang][class~="current"],
+    .site-header nav [class*="lang"] a.active,
+    .site-header nav [class*="lang"] a[class~="current"] {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: var(--ink);
+    }
+
+    .site-header nav a[hreflang][aria-current]:hover,
+    .site-header nav [class*="lang"] a[aria-current]:hover,
+    .site-header nav a[hreflang].active:hover,
+    .site-header nav [class*="lang"] a.active:hover {
+      background: #b7ddd4;
+      border-color: #b7ddd4;
+      color: var(--ink);
+    }
+
+    @media (min-width: 48rem) {
+      .site-header nav [class*="lang"],
+      .site-header nav > a[hreflang] {
+        margin-inline-start: auto;
+      }
+
+      .site-header nav > a[hreflang] ~ a[hreflang],
+      .site-header nav > a[rel~="alternate"] ~ a[hreflang] {
+        margin-inline-start: 0;
+      }
+    }
+
+    main {
+      padding-bottom: 3.75rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem 2.25rem;
+      align-items: start;
+      min-width: 0;
+      padding: 1.45rem 0 1.6rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 1.45rem;
+    }
+
+    .hero > h1 {
+      order: 1;
+      margin: 0;
+      color: var(--paper);
+      font-size: clamp(1.85rem, 2.6vw + 1.05rem, 3.55rem);
+    }
+
+    html[lang|="bn"] .hero > h1 {
+      font-size: clamp(1.7rem, 2vw + 1rem, 3.05rem);
+    }
+
+    .hero > h1::after {
+      content: "";
+      display: block;
+      width: 4.25rem;
+      height: 0.22rem;
+      margin-top: 0.85rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--amber), var(--teal));
+    }
+
+    .hero > p {
+      order: 2;
+      max-width: min(65ch, 100%);
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 0.35vw + 0.98rem, 1.25rem);
+      line-height: 1.75;
+    }
+
+    html[lang|="bn"] .hero > p {
+      line-height: 1.9;
+    }
+
+    .hero > img {
+      order: 3;
+      width: 100%;
+      min-width: 0;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 1.1rem;
+      background: var(--card);
+      box-shadow:
+        0 0 0 1px rgba(243, 188, 88, 0.48),
+        0 18px 42px rgba(0, 0, 0, 0.34);
+    }
+
+    @media (min-width: 52rem) {
+      .hero:has(> img) {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        align-items: center;
+      }
+
+      .hero:has(> img) > h1 {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .hero:has(> img) > p {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      .hero:has(> img) > img {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        align-self: center;
+      }
+    }
+
+    main > section:not(.hero) {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    main > section:not(.hero):not(.home):not(.related) {
+      max-width: var(--measure);
+    }
+
+    .guide,
+    .about,
+    main > section[class*="guide"],
+    main > section[class*="about"] {
+      max-width: var(--measure);
+    }
+
+    .home {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.25rem), 1fr));
+      gap: 0.95rem;
+      width: 100%;
+      max-width: none;
+      align-items: stretch;
+    }
+
+    .home > :not(article) {
+      grid-column: 1 / -1;
+      min-width: 0;
+    }
+
+    .home > article {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      min-width: 0;
+      padding: 1.05rem 1.1rem 1.15rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--amber);
+      border-radius: 0.95rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+    }
+
+    .home > article:hover {
+      border-color: rgba(243, 188, 88, 0.62);
+      border-top-color: var(--amber);
+    }
+
+    .home > :is(h2, h3),
+    .related:not(article) > :is(h2, h3),
+    article h2,
+    article h3 {
+      margin: 0 0 0.35rem;
+      color: var(--paper);
+    }
+
+    .home > article h2,
+    .home > article h3,
+    .related article h2,
+    .related article h3,
+    .related > a {
+      font-size: 1.28rem;
+      line-height: 1.4;
+    }
+
+    html[lang|="bn"] .home > article h2,
+    html[lang|="bn"] .related article h2,
+    html[lang|="bn"] .related article h3 {
+      line-height: 1.5;
+    }
+
+    .home > article p,
+    .related p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .home > :is(h2, h3)::after,
+    .related:not(article) > :is(h2, h3)::after,
+    .guide article h2::after,
+    .about article h2::after,
+    main > section:not(.hero):not(.home):not(.related) article > h2::after {
+      content: "";
+      display: block;
+      width: 2.6rem;
+      height: 0.16rem;
+      margin-top: 0.45rem;
+      border-radius: 999px;
+      background: var(--amber);
+    }
+
+    .related:not(article) > :is(h2, h3)::after {
+      background: var(--teal);
+    }
+
+    .related:not(article) {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      gap: 0.8rem;
+      width: 100%;
+      max-width: none;
+      margin-top: 1.6rem;
+    }
+
+    .related:not(article) > :not(article):not(a):not(li) {
+      grid-column: 1 / -1;
+    }
+
+    .related:not(article) > article,
+    .related:not(article) > a,
+    .related:not(article) > li,
+    article.related {
+      min-width: 0;
+      padding: 0.95rem 1rem 1.05rem;
+      background: var(--card-teal);
+      border: 1px solid rgba(127, 182, 170, 0.46);
+      border-left: 4px solid var(--teal);
+      border-radius: 0.85rem;
+      color: inherit;
+    }
+
+    .related:not(article) > a {
+      display: block;
+      text-decoration: none;
+    }
+
+    .related:not(article) > a:hover,
+    .related article a:hover {
+      color: var(--amber-hot);
+    }
+
+    .related ul,
+    .related:is(ul) {
+      margin: 0;
+      padding: 0;
+    }
+
+    .related li {
+      list-style: none;
+    }
+
+    .related li a {
+      display: inline;
+    }
+
+    .home + .related,
+    .hero + .related {
+      margin-top: 1.6rem;
+    }
+
+    .guide article,
+    .about article,
+    main > section:not(.hero):not(.home):not(.related) article {
+      min-width: 0;
+      max-width: var(--measure);
+    }
+
+    article > :first-child {
+      margin-top: 0;
+    }
+
+    article > :last-child {
+      margin-bottom: 0;
+    }
+
+    .guide article h2,
+    .about article h2,
+    main > section:not(.hero):not(.home):not(.related) article h2 {
+      margin-top: 1.7rem;
+      font-size: clamp(1.4rem, 1.2vw + 1rem, 1.9rem);
+    }
+
+    article h3 {
+      margin-top: 1.35rem;
+      color: var(--teal);
+      font-size: 1.22rem;
+    }
+
+    article p,
+    article li,
+    details p {
+      line-height: 1.8;
+    }
+
+    html[lang|="bn"] article p,
+    html[lang|="bn"] article li,
+    html[lang|="bn"] details p {
+      line-height: 1.9;
+    }
+
+    main ul,
+    main ol {
+      margin: 0.8rem 0;
+      padding-inline-start: 1.25rem;
+    }
+
+    main li + li {
+      margin-top: 0.4rem;
+    }
+
+    blockquote {
+      margin: 1.15rem 0;
+      padding: 0.15rem 0 0.15rem 1rem;
+      border-left: 3px solid var(--teal);
+      color: var(--muted);
+    }
+
+    hr {
+      height: 1px;
+      margin: 1.5rem 0;
+      border: 0;
+      background: linear-gradient(90deg, var(--amber), var(--teal) 42%, transparent);
+    }
+
+    article img {
+      display: block;
+      margin-block: 1rem;
+      border-radius: 0.75rem;
+    }
+
+    pre, code {
+      font-family: ui-monospace, "Nirmala UI", monospace;
+    }
+
+    pre {
+      max-width: 100%;
+      padding: 0.9rem 1rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      background: var(--card-teal);
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+    }
+
+    code {
+      color: var(--amber-hot);
+      font-size: 0.92em;
+    }
+
+    main > section:has(details) {
+      display: grid;
+      gap: 0.75rem;
+      max-width: var(--measure);
+    }
+
+    details {
+      min-width: 0;
+      padding: 0.2rem 0.95rem;
+      background: var(--card-teal);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--teal);
+      border-radius: 0.9rem;
+    }
+
+    details[open] {
+      background: #1a2836;
+      border-color: rgba(243, 188, 88, 0.5);
+      border-left-color: var(--amber);
+    }
+
+    summary {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 2.75rem;
+      padding: 0.85rem 0.1rem;
+      color: var(--paper);
+      font-weight: 700;
+      line-height: 1.5;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "";
+      flex: none;
+      width: 0.55rem;
+      height: 0.55rem;
+      margin-top: 0.4rem;
+      border-right: 2px solid var(--amber);
+      border-bottom: 2px solid var(--amber);
+      transform: translateY(-0.12rem) rotate(45deg);
+      transition: transform 160ms ease;
+    }
+
+    details[open] summary::after {
+      transform: translateY(0.18rem) rotate(225deg);
+    }
+
+    summary:hover {
+      color: var(--amber);
+    }
+
+    details > :not(summary) {
+      margin-top: 0;
+      padding-bottom: 0.95rem;
+      color: var(--muted);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--paper);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 5px var(--ink), 0 0 0 7px var(--amber);
+    }
+
+    summary:focus-visible {
+      background: rgba(243, 188, 88, 0.16);
+      border-radius: 0.45rem;
+    }
+
+    .home > article:focus-within,
+    .related article:focus-within,
+    .related:not(article) > a:focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 3px;
+    }
+
+    @media (forced-colors: active) {
+      .site-header::before {
+        background: CanvasText;
+      }
+
+      .site-header nav a[aria-current="page"],
+      .site-header nav a.active,
+      .site-header nav a[class~="current"] {
+        outline: 2px solid CanvasText;
+        background: Highlight;
+        color: HighlightText;
+      }
+
+      :focus-visible {
+        outline: 3px solid CanvasText;
+        box-shadow: none;
+      }
+
+      details,
+      .home > article,
+      .related article {
+        border: 1px solid CanvasText;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      summary::after,
+      .home > article,
+      .related article,
+      .related > a {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    {{nav}}
+  </header>
+  <main>
+    <section class="hero">
+      <h1>{{heading}}</h1>
+      <p class="intro">{{intro}}</p>
+      {{cover}}
+    </section>
+    {{content}}
+  </main>
+</body>
+</html>
