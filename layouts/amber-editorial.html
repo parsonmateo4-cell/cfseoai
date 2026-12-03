@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101827">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<style>
+:root {
+  --ink: #101827;
+  --ink-deep: #0c1420;
+  --amber: #F3BC58;
+  --amber-hot: #ffd78a;
+  --teal: #7FB6AA;
+  --paper: #f6f3ec;
+  --quiet: #d7e1dd;
+  --card: #1a2536;
+  --card-2: #141c2b;
+  --line: rgba(127, 182, 170, 0.42);
+  --page: 70rem;
+  --measure: 42rem;
+  --gutter: 1rem;
+  --font: "Nirmala UI", "Noto Sans Bengali", "Noto Sans Bengali UI", "Kohinoor Bangla", "Bangla Sangam MN", "Bangla MN", "Shonar Bangla", "Vrinda", "Lohit Bengali", "Mukti", "Kalpurush", "SolaimanLipi", "Siyam Rupali", "Nikosh", "Segoe UI", system-ui, sans-serif;
+  --focus: 3px solid var(--amber);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ink);
+  color: var(--paper);
+  max-width: 100%;
+  overflow-x: clip;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  max-width: 100%;
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse 70% 42% at 100% -8%, rgba(243, 188, 88, 0.14), transparent 52%),
+    radial-gradient(ellipse 55% 36% at -8% 18%, rgba(127, 182, 170, 0.12), transparent 50%),
+    var(--ink);
+  color: var(--paper);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+
+:lang(bn) {
+  line-height: 1.85;
+}
+
+h1, h2, h3, h4, h5, h6, details {
+  scroll-margin-top: 5.5rem;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+:lang(bn) :is(h1, h2, h3, h4) {
+  line-height: 1.4;
+}
+
+p, ul, ol, figure, blockquote, dl, dd {
+  margin: 0;
+}
+
+ul, ol {
+  padding-inline-start: 1.3rem;
+}
+
+img, svg, video, canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+iframe, embed, object {
+  max-width: 100%;
+}
+
+table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  padding: 0.9rem 1rem;
+  background: var(--ink-deep);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+
+a {
+  color: var(--amber);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #c5ddd6;
+  text-decoration-style: dotted;
+}
+
+a:hover {
+  color: var(--amber-hot);
+}
+
+:where(a, button, summary, input, select, textarea, [tabindex]):focus {
+  outline: var(--focus);
+  outline-offset: 3px;
+}
+
+:where(a, button, summary, input, select, textarea, [tabindex]):focus:not(:focus-visible) {
+  outline: none;
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+/* Navigation injected by the Worker */
+body > nav {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.55rem;
+  padding: 0.7rem max(var(--gutter), calc((100% - var(--page)) / 2));
+  background: var(--ink-deep);
+  border-top: 4px solid var(--teal);
+  border-bottom: 3px solid var(--amber);
+}
+
+body > nav ul,
+body > nav ol {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body > nav a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.4rem 0.85rem;
+  color: var(--paper);
+  text-decoration: none;
+  background: transparent;
+  border-radius: 999px;
+  line-height: 1.35;
+}
+
+body > nav a:hover {
+  color: var(--paper);
+  background: rgba(127, 182, 170, 0.2);
+}
+
+body > nav a:visited {
+  color: var(--paper);
+  text-decoration: none;
+}
+
+body > nav a[aria-current],
+body > nav a[aria-selected="true"],
+body > nav a.active,
+body > nav a.is-active,
+body > nav a.current,
+body > nav a[data-current="true"],
+body > nav a[data-active="true"] {
+  background: var(--amber);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+body > nav a[aria-current]:visited,
+body > nav a.active:visited,
+body > nav a.current:visited {
+  color: var(--ink);
+}
+
+body > nav a[aria-current]:hover,
+body > nav a.active:hover,
+body > nav a.current:hover,
+body > nav a.is-active:hover {
+  background: var(--amber-hot);
+  color: var(--ink);
+}
+
+body > nav a[hreflang],
+body > nav a.lang,
+body > nav .lang a,
+body > nav .languages a,
+body > nav .language-switch a,
+body > nav [data-lang-switch] a {
+  color: #e7f6f2;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--teal);
+}
+
+body > nav a[hreflang]:visited,
+body > nav a.lang:visited,
+body > nav .lang a:visited {
+  color: #e7f6f2;
+}
+
+body > nav a[hreflang][aria-current],
+body > nav a.lang[aria-current],
+body > nav .lang a[aria-current],
+body > nav .languages a[aria-current],
+body > nav a[hreflang].active,
+body > nav .lang a.active,
+body > nav a[hreflang].current,
+body > nav .lang a.current {
+  background: var(--amber);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+body > nav strong {
+  color: var(--amber);
+  padding-inline: 0.2rem;
+}
+
+@media (min-width: 40.0625rem) {
+  body > nav > a[hreflang],
+  body > nav > a.lang,
+  body > nav > .lang,
+  body > nav > .languages,
+  body > nav > .language-switch,
+  body > nav > [data-lang-switch],
+  body > nav li:has(> a[hreflang]),
+  body > nav li:has(> a.lang) {
+    margin-inline-start: auto;
+  }
+
+  body > nav > a[hreflang] ~ a[hreflang],
+  body > nav > a.lang ~ a.lang,
+  body > nav li:has(> a[hreflang]) ~ li:has(> a[hreflang]),
+  body > nav li:has(> a.lang) ~ li:has(> a.lang) {
+    margin-inline-start: 0;
+  }
+
+  body > nav {
+    position: sticky;
+    top: 0;
+  }
+
+  body > nav .lang,
+  body > nav .languages,
+  body > nav .language-switch,
+  body > nav [data-lang-switch] {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  body > nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body > nav ul,
+  body > nav ol {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  body > nav a,
+  body > nav li,
+  body > nav .lang,
+  body > nav .languages,
+  body > nav .language-switch {
+    width: 100%;
+    margin-inline-start: 0;
+  }
+
+  body > nav a {
+    display: flex;
+    justify-content: flex-start;
+    border-radius: 0.7rem;
+  }
+}
+
+main {
+  width: min(var(--page), calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+  padding-bottom: 3.5rem;
+}
+
+/* Hero: title, introduction, then optional cover */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  min-width: 0;
+  padding-top: 1.6rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero > * {
+  min-width: 0;
+}
+
+.hero h1 {
+  color: var(--paper);
+  font-size: clamp(1.85rem, 2.4vw + 1rem, 3.45rem);
+  line-height: 1.28;
+  padding-inline-start: 0.85rem;
+  border-inline-start: 6px solid var(--amber);
+}
+
+:lang(bn) .hero h1 {
+  line-height: 1.4;
+}
+
+.hero > p {
+  max-width: 48rem;
+  color: var(--quiet);
+  font-size: clamp(1.05rem, 0.5vw + 1rem, 1.28rem);
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+:lang(bn) .hero > p {
+  line-height: 1.9;
+}
+
+.hero > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--ink-deep);
+  border: 3px solid var(--amber);
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  box-shadow: inset 0 0 0 1px var(--teal);
+}
+
+@media (min-width: 52rem) {
+  .hero:has(> img) {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-rows: max-content max-content;
+    column-gap: 2.25rem;
+    row-gap: 0.9rem;
+    align-items: stretch;
+  }
+
+  .hero:has(> img) > h1 {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+  }
+
+  .hero:has(> img) > p {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    max-width: none;
+    min-height: 7.5rem;
+  }
+
+  .hero:has(> img) > img {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: stretch;
+    width: 100%;
+    height: 0;
+    min-height: 100%;
+    object-fit: cover;
+    overflow: hidden;
+  }
+}
+
+main > * + * {
+  margin-top: 2rem;
+}
+
+/* Homepage article grid */
+.home {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+  gap: 1rem;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.home > h2,
+.home > h3,
+.home > p,
+.home > header,
+.home .related {
+  grid-column: 1 / -1;
+}
+
+.home > div:has(> article) {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+  gap: 1rem;
+  min-width: 0;
+}
+
+.home article {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 1.1rem 1.1rem 1.15rem;
+  background:
+    linear-gradient(var(--amber), var(--amber)) 0 0 / 2.4rem 2px no-repeat,
+    linear-gradient(var(--amber), var(--amber)) 0 0 / 2px 2.4rem no-repeat,
+    var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+
+.home article > * {
+  margin: 0;
+  min-width: 0;
+}
+
+.home article :where(h2, h3) {
+  color: var(--paper);
+  font-size: clamp(1.12rem, 1vw + 0.9rem, 1.4rem);
+}
+
+.home article :where(h2, h3) a {
+  color: inherit;
+  text-decoration-color: var(--amber);
+}
+
+.home article p {
+  color: var(--quiet);
+  line-height: 1.65;
+}
+
+.home article > a:last-child {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.home article:hover {
+  border-color: var(--amber);
+}
+
+/* Extended reading */
+.related {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.85rem 1rem;
+  min-width: 0;
+  margin-top: 2.25rem;
+  padding-top: 1.35rem;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.home > .related {
+  margin-top: 0.4rem;
+}
+
+.related > h2,
+.related > h3,
+.related > p,
+.related > header {
+  grid-column: 1 / -1;
+}
+
+.related > h2,
+.related > h3 {
+  color: var(--amber);
+  font-size: clamp(1.3rem, 1vw + 1rem, 1.7rem);
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.related > ul,
+.related > ol {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.related > a,
+.related > article,
+.related > li,
+.related > ul > li,
+.related > ol > li {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+  min-width: 0;
+  min-height: 3.4rem;
+  padding: 0.95rem 1rem;
+  color: var(--paper);
+  background:
+    linear-gradient(var(--teal), var(--teal)) 0 0 / 2.2rem 2px no-repeat,
+    linear-gradient(var(--teal), var(--teal)) 0 0 / 2px 2.2rem no-repeat,
+    var(--card-2);
+  border: 1px solid rgba(243, 188, 88, 0.28);
+  border-inline-start: 4px solid var(--teal);
+  border-radius: 0.85rem;
+}
+
+.related > a {
+  text-decoration-color: var(--amber);
+  text-underline-offset: 0.16em;
+}
+
+.related > a:visited,
+.related article a:visited {
+  color: #d5ebe6;
+}
+
+.related article :where(h2, h3, h4) {
+  color: var(--paper);
+  font-size: 1.08rem;
+}
+
+.related article p {
+  color: var(--quiet);
+}
+
+.related :where(article, li) > * {
+  margin: 0;
+  min-width: 0;
+}
+
+.related > a:hover,
+.related > article:hover,
+.related > li:hover,
+.related > ul > li:hover,
+.related > ol > li:hover {
+  border-color: var(--amber);
+  background-color: #1c2940;
+}
+
+/* Guide, about, and other longform pages */
+.guide,
+.about,
+.faq,
+main > section:not(.home):not(.related):not(:has(.home)):not(:has(.related)) {
+  width: min(100%, var(--measure));
+  margin-inline: auto;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
+:lang(bn) :is(.guide, .about, .faq),
+:lang(bn) main > section:not(.home):not(.related):not(:has(.home)):not(:has(.related)) {
+  font-size: 1.125rem;
+  line-height: 1.95;
+}
+
+.guide article + article,
+.about article + article,
+main > section:not(.home):not(.related):not(:has(.home)):not(:has(.related)) article + article {
+  margin-top: 1.6rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--line);
+}
+
+main > section:not(.home):not(.related):not(:has(.home)):not(:has(.related)) :where(h2, h3, h4) {
+  margin-top: 1.7rem;
+  color: var(--amber);
+}
+
+main > section:not(.home):not(.related):not(:has(.home)):not(:has(.related)) h3,
+main > section:not(.home):not(.related):not(:has(.home)):not(:has(.related)) h4 {
+  color: var(--teal);
+}
+
+main > section:not(.home):not(.related):not(:has(.home)):not(:has(.related)) :where(h2, h3, h4):first-child {
+  margin-top: 0;
+}
+
+main > section:not(.home):not(.related):not(:has(.home)):not(:has(.related)) p + p,
+main > section:not(.home):not(.related):not(:has(.home)):not(:has(.related)) p + ul,
+main > section:not(.home):not(.related):not(:has(.home)):not(:has(.related)) p + ol,
+main > section:not(.home):not(.related):not(:has(.home)):not(:has(.related)) li + li {
+  margin-top: 0.85rem;
+}
+
+main > section:not(.home):not(.related):not(:has(.home)):not(:has(.related)) a {
+  text-decoration-thickness: 1.5px;
+}
+
+blockquote {
+  padding: 0.8rem 1rem;
+  color: var(--paper);
+  background: rgba(127, 182, 170, 0.1);
+  border-inline-start: 4px solid var(--teal);
+  border-radius: 0 0.7rem 0.7rem 0;
+}
+
+hr {
+  height: 1px;
+  margin: 1.5rem 0;
+  border: 0;
+  background: linear-gradient(90deg, var(--amber), var(--teal));
+}
+
+figcaption {
+  margin-top: 0.4rem;
+  color: var(--teal);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+mark {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+/* FAQ: native details stay keyboard-operable */
+details {
+  margin-block: 0.7rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+}
+
+details[open] {
+  border-color: var(--amber);
+}
+
+summary {
+  position: relative;
+  display: block;
+  padding: 0.95rem 2.8rem 0.95rem 1.05rem;
+  color: var(--paper);
+  font-weight: 700;
+  line-height: 1.45;
+  list-style: none;
+  cursor: pointer;
+  border-radius: 0.85rem;
+  overflow-wrap: anywhere;
+  touch-action: manipulation;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::marker {
+  content: "";
+}
+
+summary::before,
+summary::after {
+  content: "";
+  position: absolute;
+  background: var(--amber);
+}
+
+summary::before {
+  inset-inline-end: 1.45rem;
+  top: 1.05rem;
+  width: 2px;
+  height: 0.85rem;
+}
+
+summary::after {
+  inset-inline-end: 1.1rem;
+  top: 1.45rem;
+  width: 0.85rem;
+  height: 2px;
+}
+
+details[open] > summary {
+  background: rgba(243, 188, 88, 0.12);
+  border-radius: 0.85rem 0.85rem 0 0;
+}
+
+details[open] > summary::before {
+  content: none;
+}
+
+summary:hover {
+  background: rgba(127, 182, 170, 0.14);
+}
+
+details[open] > summary:hover {
+  background: rgba(243, 188, 88, 0.2);
+}
+
+summary:focus-visible {
+  outline: var(--focus);
+  outline-offset: 3px;
+  background: rgba(243, 188, 88, 0.1);
+}
+
+details > :not(summary) {
+  margin-top: 0.2rem;
+  margin-bottom: 0.95rem;
+  padding-inline: 1.05rem;
+  color: var(--quiet);
+}
+
+button,
+a.button,
+a.btn,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  background: var(--amber);
+  border: 2px solid var(--amber);
+  border-radius: 999px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+button:hover,
+a.button:hover,
+a.btn:hover,
+.btn:hover {
+  color: var(--ink);
+  background: var(--amber-hot);
+}
+
+button:visited,
+a.button:visited,
+a.btn:visited,
+.btn:visited {
+  color: var(--ink);
+}
+
+time,
+.meta {
+  color: var(--teal);
+  font-size: 0.92rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home article,
+  .related > a,
+  .related > article,
+  .related > li,
+  .related > ul > li,
+  .related > ol > li,
+  body > nav a {
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+}
+
+@media (prefers-contrast: more) {
+  body > nav a,
+  .home article,
+  .related > a,
+  .related > article,
+  .related li,
+  details {
+    border: 2px solid var(--amber);
+  }
+}
+
+@media (forced-colors: active) {
+  :focus,
+  :focus-visible {
+    outline: 3px solid CanvasText;
+  }
+
+  body > nav a[aria-current],
+  body > nav a.active,
+  body > nav a.current {
+    outline: 2px solid CanvasText;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #161616;
+  }
+
+  body > nav {
+    position: static;
+    background: #fff;
+    border-color: #161616;
+  }
+
+  a {
+    color: #161616;
+  }
+}
+</style>
+</head>
+<body>
+{{nav}}
+<main>
+  <header class="hero">
+    <h1>{{heading}}</h1>
+    <p>{{intro}}</p>
+    {{cover}}
+  </header>
+  {{content}}
+</main>
+</body>
+</html>
